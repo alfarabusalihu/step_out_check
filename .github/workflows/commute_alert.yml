@@ -1,9 +1,9 @@
 name: Daily Heat Companion Update
 
 on:
-  # schedule:
-  #   - cron: '0 12 * * *'   # Morning run (7:00 AM EST / 12:00 UTC)
-  #   - cron: '0 22 * * *'   # Evening run (5:00 PM EST / 22:00 UTC)
+  schedule:
+    - cron: '0 12 * * *'   # Morning run (7:00 AM EST / 12:00 UTC)
+    - cron: '0 22 * * *'   # Evening run (5:00 PM EST / 22:00 UTC)
   workflow_dispatch:
     inputs:
       slot:
