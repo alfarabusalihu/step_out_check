@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Personal Heat Companion</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <style>
+    #map { height: 380px; width: 100%; border-radius: 0.75rem; z-index: 1; }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen font-sans">
+  <div class="max-w-5xl mx-auto px-4 py-6 sm:py-8">
+    <!-- Header -->
+    <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+      <div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <h1 class="text-xl sm:text-2xl font-bold tracking-tight">Personal Heat Companion</h1>
+          <span id="modeBadge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30">
+            LOADING...
+          </span>
+        </div>
+        <p id="locationLabel" class="text-slate-400 text-sm mt-1">Loading snapshot...</p>
+      </div>
+
+      <!-- Countdown Timer Card -->
+      <div class="bg-slate-900 border border-slate-800 rounded-xl px-4 py-2.5 text-left sm:text-right">
+        <span class="block text-[11px] uppercase tracking-wider text-slate-400">Next Scheduled Run</span>
+        <span id="countdownTimer" class="text-base sm:text-lg font-mono font-bold text-sky-400">--:--:--</span>
+      </div>
+      <div class="flex flex-col gap-2 bg-slate-900/70 border border-slate-800 rounded-xl p-3 text-xs">
+  <label class="flex items-center gap-2 cursor-pointer select-none text-slate-200">
+    <input type="checkbox" id="scheduleToggle" class="accent-emerald-500 w-4 h-4" />
+    <span>Enable automatic timed runs</span>
+  </label>
+
+  <button
+    id="manualRunBtn"
+    onclick="triggerManualRun()"
+    class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 disabled:bg-slate-700 disabled:text-slate-400 disabled:cursor-not-allowed text-white font-semibold transition"
+  >
+    Run Check Now
+  </button>
+
+  <span id="runModeNote" class="text-[11px] text-slate-400">
+    Manual mode active — scheduled runs are paused.
+  </span>
+</div>
+    </header>
+
+    <!-- Advice Banner -->
+    <div id="adviceBanner" class="mb-6 rounded-xl border border-sky-500/30 bg-sky-500/10 px-4 py-3 text-sm text-sky-100">
+      Waiting for latest data...
+    </div>
+
+    <!-- Summary Metric Cards -->
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-6">
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
+        <span class="text-xs text-slate-400">Heat Index</span>
+        <div id="metricHeatIndex" class="text-2xl font-bold text-rose-400 mt-1">--°C</div>
+      </div>
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
+        <span class="text-xs text-slate-400">Feels Like</span>
+        <div id="metricApparent" class="text-2xl font-bold text-white mt-1">--°C</div>
+      </div>
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
+        <span class="text-xs text-slate-400">Humidity</span>
+        <div id="metricHumidity" class="text-2xl font-bold text-sky-400 mt-1">--%</div>
+      </div>
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
+        <span class="text-xs text-slate-400">US AQI</span>
+        <div id="metricAqi" class="text-2xl font-bold text-emerald-400 mt-1">--</div>
+      </div>
+    </section>
+
+    <!-- Heatmap Section -->
+    <section class="bg-slate-900 border border-slate-800 rounded-xl p-4 sm:p-5 mb-6">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 mb-3">
+        <div>
+          <h2 class="text-base font-semibold">Last Shown Surrounding Heatmap</h2>
+          <p id="heatmapMeta" class="text-xs text-slate-400">Area range: --</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="copyCoordsBtn" onclick="copyCoords()"
+            class="text-xs font-medium px-3 py-1.5 rounded-lg bg-slate-800 text-slate-200 border border-slate-700 hover:bg-slate-700 transition">
+            Copy Coords
+          </button>
+          <a id="coolSpotLink" href="#" target="_blank" rel="noopener noreferrer"
+            class="hidden text-xs font-semibold px-3 py-1.5 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/30 transition">
+            Coolest Spot →
+          </a>
+          <a id="dashboardLink" href="https://dashboard.fortyguard.com/login" target="_blank" rel="noopener noreferrer"
+            class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-sky-500/20 text-sky-300 border border-sky-500/30 hover:bg-sky-500/30 transition">
+            Open Visual Dashboard →
+          </a>
+        </div>
+      </div>
+      <div id="map"></div>
+      <p id="dashboardHint" class="text-[11px] text-slate-400 mt-2.5">
+        Tip: For deep-dive hourly views, open the FortyGuard Visual Dashboard and select your matching Saved Area.
+      </p>
+    </section>
+
+    <footer class="text-xs text-slate-500 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+      <span id="updatedAt">Last updated: --</span>
+      <span>Switch <code>USE_MOCK=false</code> in <code>.env</code> / GitHub Secrets to go live.</span>
+    </footer>
+  </div>
+
+ <script>
+    let map = null;
+    let mapLayerGroup = null;
+    let countdownInterval = null;
+    let pollTimeout = null;
+    let currentCoords = "";
+    let lastUpdatedUtc = null;
+    const scheduleToggle = document.getElementById("scheduleToggle");
+    const manualRunBtn = document.getElementById("manualRunBtn");
+    const runModeNote = document.getElementById("runModeNote");
+    const GITHUB_ACTIONS_URL = "https://github.com/alfarabusalihu/step_out_check/actions/workflows/commute_alert.yml";
+
+    function applyRunMode(scheduleOn) {
+        manualRunBtn.disabled = scheduleOn;
+        localStorage.setItem("schedule_enabled", scheduleOn ? "true" : "false");
+
+        if (scheduleOn) {
+            runModeNote.textContent = "Timed runs enabled — manual trigger disabled.";
+        } else {
+            runModeNote.textContent = "Manual mode active — click Run Check Now anytime.";
+            const el = document.getElementById("countdownTimer");
+            if (el) el.textContent = "Paused (Manual)";
+        }
+    }
+
+    scheduleToggle.addEventListener("change", (e) => applyRunMode(e.target.checked));
+
+    // Initialize from saved preference (default: disabled / manual mode)
+    const saved = localStorage.getItem("schedule_enabled") === "true";
+    scheduleToggle.checked = saved;
+    applyRunMode(saved);
+
+    function triggerManualRun() {
+        if (scheduleToggle.checked) return;
+        // Opens GitHub Actions workflow page to click "Run workflow" (safe, zero exposed tokens)
+        window.open(GITHUB_ACTIONS_URL, "_blank", "noopener");
+        runModeNote.textContent = "Opened GitHub Actions — click 'Run workflow'. Page auto-updates when done.";
+    }
+
+    function fmt(val, suffix = "") {
+        return val === null || val === undefined ? "N/A" : `${val}${suffix}`;
+    }
+
+    function copyCoords() {
+        if (!currentCoords) return;
+        navigator.clipboard.writeText(currentCoords).then(() => {
+            const btn = document.getElementById("copyCoordsBtn");
+            btn.textContent = "Copied!";
+            setTimeout(() => { btn.textContent = "Copy Coords"; }, 1800);
+        });
+    }
+
+    function tempToColor(temp, minT, maxT) {
+        if (temp === null || temp === undefined) return "#64748b";
+        const ratio = maxT === minT ? 0.5 : (temp - minT) / (maxT - minT);
+        if (ratio < 0.25) return "#38bdf8";
+        if (ratio < 0.5) return "#34d399";
+        if (ratio < 0.75) return "#facc15";
+        return "#f43f5e";
+    }
+
+    function scheduleNextPoll(delayMs) {
+        if (pollTimeout) clearTimeout(pollTimeout);
+        pollTimeout = setTimeout(() => loadSnapshot(true), delayMs);
+    }
+
+    function startCountdown(targetIso) {
+        const el = document.getElementById("countdownTimer");
+        if (countdownInterval) clearInterval(countdownInterval);
+        const target = new Date(targetIso).getTime();
+
+        function tick() {
+            const diff = target - Date.now();
+            if (diff <= 0) {
+                el.textContent = "Checking for update...";
+                scheduleNextPoll(15000); // Fast poll every 15s when run is due
+                return;
+            }
+            const h = String(Math.floor(diff / 3600000)).padStart(2, "0");
+            const m = String(Math.floor((diff % 3600000) / 60000)).padStart(2, "0");
+            const s = String(Math.floor((diff % 60000) / 1000)).padStart(2, "0");
+            el.textContent = `${h}h ${m}m ${s}s`;
+        }
+        tick();
+        countdownInterval = setInterval(tick, 1000);
+    }
+
+    async function loadSnapshot(isAutoPoll = false) {
+        try {
+            const res = await fetch(`data/latest.json?t=${Date.now()}`, { cache: "no-store" });
+            const data = await res.json();
+
+            // Skip re-rendering if the snapshot hasn't changed during a background poll
+            if (isAutoPoll && lastUpdatedUtc && data.updated_at_utc === lastUpdatedUtc) {
+                const isDue = data.next_run_utc && new Date(data.next_run_utc).getTime() <= Date.now();
+                scheduleNextPoll(isDue ? 15000 : 60000);
+                return;
+            }
+
+            lastUpdatedUtc = data.updated_at_utc;
+
+            const modeBadge = document.getElementById("modeBadge");
+            if (data.mode === "live") {
+                modeBadge.textContent = "LIVE API";
+                modeBadge.className = "text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30";
+            } else {
+                modeBadge.textContent = "MOCK DATA";
+                modeBadge.className = "text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30";
+            }
+
+            const loc = data.location;
+            currentCoords = `${loc.lat}, ${loc.lon}`;
+            document.getElementById("locationLabel").textContent = `${data.slot.toUpperCase()} Snapshot · ${loc.label} (${currentCoords})`;
+            document.getElementById("adviceBanner").textContent = data.advice || "";
+
+            if (data.dashboard_url) {
+                document.getElementById("dashboardLink").href = data.dashboard_url;
+            }
+            const savedName = loc.saved_area_name || data.slot;
+            document.getElementById("dashboardHint").innerHTML =
+                `Deep-dive view: open the FortyGuard Visual Dashboard (uses your own browser login) and select Saved Area <strong>“${savedName}”</strong> (${currentCoords}).`;
+
+            const env = data.environmental || {};
+            document.getElementById("metricHeatIndex").textContent = fmt(env.heat_index_celsius, "°C");
+            document.getElementById("metricApparent").textContent = fmt(env.apparent_temperature_celsius, "°C");
+            document.getElementById("metricHumidity").textContent = fmt(env.relative_humidity_percent, "%");
+            document.getElementById("metricAqi").textContent = fmt(env.air_quality_idx);
+
+            const stats = data.heatmap?.stats_data || {};
+            document.getElementById("heatmapMeta").textContent =
+                `Min: ${fmt(stats.min_c, "°C")} · Mean: ${fmt(stats.mean_c, "°C")} · Max: ${fmt(stats.max_c, "°C")}`;
+            document.getElementById("updatedAt").textContent =
+                `Last updated: ${new Date(data.updated_at_utc).toLocaleString()} (auto-updates on new run)`;
+
+            if (data.next_run_utc) startCountdown(data.next_run_utc);
+
+            const coolest = data.heatmap?.coolest_spot;
+            const coolBtn = document.getElementById("coolSpotLink");
+            if (coolest && coolest.maps_url) {
+                coolBtn.href = coolest.maps_url;
+                coolBtn.textContent = `Coolest Spot (${coolest.temperature_c}°C) →`;
+                coolBtn.classList.remove("hidden");
+            } else {
+                coolBtn.classList.add("hidden");
+            }
+
+            if (!map) {
+                map = L.map("map").setView([loc.lat, loc.lon], 14);
+                L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", {
+                    attribution: "© OpenStreetMap © CARTO"
+                }).addTo(map);
+                mapLayerGroup = L.layerGroup().addTo(map);
+            } else {
+                mapLayerGroup.clearLayers(); // Clear old tiles & markers before drawing the new run
+                map.setView([loc.lat, loc.lon], 14);
+            }
+
+            const geo = data.heatmap?.map_data;
+            if (geo && geo.features && geo.features.length) {
+                const minT = stats.min_c ?? 24;
+                const maxT = stats.max_c ?? 34;
+                L.geoJSON(geo, {
+                    style: (f) => ({
+                        fillColor: tempToColor(f.properties.temperature_c, minT, maxT),
+                        color: "#0f172a",
+                        weight: 1,
+                        fillOpacity: 0.55,
+                    }),
+                    onEachFeature: (f, layer) => {
+                        layer.bindPopup(`Tile Temp: <strong>${fmt(f.properties.temperature_c, "°C")}</strong>`);
+                    },
+                }).addTo(mapLayerGroup);
+            }
+
+            L.marker([loc.lat, loc.lon]).addTo(mapLayerGroup).bindPopup(`<strong>${loc.label}</strong>`);
+            if (coolest) {
+                L.circleMarker([coolest.lat, coolest.lon], {
+                    radius: 7,
+                    color: "#10b981",
+                    fillColor: "#34d399",
+                    fillOpacity: 0.9,
+                }).addTo(mapLayerGroup).bindPopup(`Coolest Spot Nearby: <strong>${coolest.temperature_c}°C</strong>`);
+            }
+
+            scheduleNextPoll(60000); // Normal background check every 60s
+        } catch (err) {
+            document.getElementById("adviceBanner").textContent =
+                `Could not load data/latest.json. Run "python fetch_and_alert.py" first. (${err.message})`;
+            scheduleNextPoll(30000);
+        }
+    }
+
+    loadSnapshot();
+</script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+{
+  "user_name": "Alex",
+  "role": "outdoor_worker",
+  "alert_threshold_celsius": 30.0,
+  "aqi_threshold": 100,
+  "dashboard_url": "https://dashboard.fortyguard.com/login",
+  "schedule": {
+    "morning_cron_utc": "0 12 * * *",
+    "evening_cron_utc": "0 22 * * *",
+    "morning_local_label": "07:00 AM EST",
+    "evening_local_label": "05:00 PM EST"
+  },
+  "locations": {
+    "morning": {
+      "label": "Home (Queens, NY)",
+      "saved_area_name": "Home",
+      "lat": 40.7282,
+      "lon": -73.7949,
+      "box_delta_deg": 0.008
+    },
+    "evening": {
+      "label": "Work (Midtown Manhattan, NY)",
+      "saved_area_name": "Work",
+      "lat": 40.7549,
+      "lon": -73.984,
+      "box_delta_deg": 0.008
+    }
+  }
+}
