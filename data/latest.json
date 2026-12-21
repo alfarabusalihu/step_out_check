@@ -1,35 +1,35 @@
 {
-  "updated_at_utc": "2026-12-20T16:38:47.115545+00:00",
-  "next_run_utc": "2026-12-21T02:38:47.115545+00:00",
-  "slot": "morning",
+  "updated_at_utc": "2026-12-21T00:55:38.579894+00:00",
+  "next_run_utc": "2026-12-21T14:55:38.579894+00:00",
+  "slot": "evening",
   "mode": "mock",
   "dashboard_url": "https://dashboard.fortyguard.com/login",
   "location": {
-    "label": "Home (Queens, NY)",
-    "saved_area_name": "Home",
-    "lat": 40.7282,
-    "lon": -73.7949,
+    "label": "Work (Midtown Manhattan, NY)",
+    "saved_area_name": "Work",
+    "lat": 40.7549,
+    "lon": -73.984,
     "box_delta_deg": 0.008
   },
   "environmental": {
-    "heat_index_celsius": 30.0,
-    "apparent_temperature_celsius": 29.3,
-    "wet_bulb_temperature_celsius": 24.8,
-    "relative_humidity_percent": 64.7,
+    "heat_index_celsius": 32.6,
+    "apparent_temperature_celsius": 31.7,
+    "wet_bulb_temperature_celsius": 27.4,
+    "relative_humidity_percent": 55.6,
     "precipitation_mm": 0.5,
     "cloud_cover_octas": 3,
-    "solar_ghi": 290.0,
-    "solar_dni": 567.2,
-    "solar_dhi": 43.4,
-    "air_quality_idx": 28,
-    "pm2p5": 64,
-    "pm10": 18,
-    "no2": 19,
-    "o3": 28,
-    "so2": 2,
-    "co": 1,
-    "co2_ppm": 490.6,
-    "methane_ppb": 2154.2,
+    "solar_ghi": 305.5,
+    "solar_dni": 649.5,
+    "solar_dhi": 59.5,
+    "air_quality_idx": 88,
+    "pm2p5": 35,
+    "pm10": 32,
+    "no2": 9,
+    "o3": 19,
+    "so2": 4,
+    "co": 2,
+    "co2_ppm": 440.0,
+    "methane_ppb": 2053.2,
     "source": "mock"
   },
   "heatmap": {
@@ -39,31 +39,31 @@
         {
           "type": "Feature",
           "properties": {
-            "temperature_c": 24.1
+            "temperature_c": 32.6
           },
           "geometry": {
             "type": "Polygon",
             "coordinates": [
               [
                 [
-                  -73.8029,
-                  40.7202
+                  -73.99199999999999,
+                  40.7469
                 ],
                 [
-                  -73.79889999999999,
-                  40.7202
+                  -73.98799999999999,
+                  40.7469
                 ],
                 [
-                  -73.79889999999999,
-                  40.724199999999996
+                  -73.98799999999999,
+                  40.750899999999994
                 ],
                 [
-                  -73.8029,
-                  40.724199999999996
+                  -73.99199999999999,
+                  40.750899999999994
                 ],
                 [
-                  -73.8029,
-                  40.7202
+                  -73.99199999999999,
+                  40.7469
                 ]
               ]
             ]
@@ -72,31 +72,31 @@
         {
           "type": "Feature",
           "properties": {
-            "temperature_c": 25.9
+            "temperature_c": 28.9
           },
           "geometry": {
             "type": "Polygon",
             "coordinates": [
               [
                 [
-                  -73.79889999999999,
-                  40.7202
+                  -73.98799999999999,
+                  40.7469
                 ],
                 [
-                  -73.79489999999998,
-                  40.7202
+                  -73.98399999999998,
+                  40.7469
                 ],
                 [
-                  -73.79489999999998,
-                  40.724199999999996
+                  -73.98399999999998,
+                  40.750899999999994
                 ],
                 [
-                  -73.79889999999999,
-                  40.724199999999996
+                  -73.98799999999999,
+                  40.750899999999994
                 ],
                 [
-                  -73.79889999999999,
-                  40.7202
+                  -73.98799999999999,
+                  40.7469
                 ]
               ]
             ]
@@ -105,31 +105,31 @@
         {
           "type": "Feature",
           "properties": {
-            "temperature_c": 26.8
+            "temperature_c": 32.7
           },
           "geometry": {
             "type": "Polygon",
             "coordinates": [
               [
                 [
-                  -73.7949,
-                  40.7202
+                  -73.984,
+                  40.7469
                 ],
                 [
-                  -73.7909,
-                  40.7202
+                  -73.97999999999999,
+                  40.7469
                 ],
                 [
-                  -73.7909,
-                  40.724199999999996
+                  -73.97999999999999,
+                  40.750899999999994
                 ],
                 [
-                  -73.7949,
-                  40.724199999999996
+                  -73.984,
+                  40.750899999999994
                 ],
                 [
-                  -73.7949,
-                  40.7202
+                  -73.984,
+                  40.7469
                 ]
               ]
             ]
@@ -138,31 +138,31 @@
         {
           "type": "Feature",
           "properties": {
-            "temperature_c": 27.9
+            "temperature_c": 32.7
           },
           "geometry": {
             "type": "Polygon",
             "coordinates": [
               [
                 [
-                  -73.7909,
-                  40.7202
+                  -73.97999999999999,
+                  40.7469
                 ],
                 [
-                  -73.78689999999999,
-                  40.7202
+                  -73.97599999999998,
+                  40.7469
                 ],
                 [
-                  -73.78689999999999,
-                  40.724199999999996
+                  -73.97599999999998,
+                  40.750899999999994
                 ],
                 [
-                  -73.7909,
-                  40.724199999999996
+                  -73.97999999999999,
+                  40.750899999999994
                 ],
                 [
-                  -73.7909,
-                  40.7202
+                  -73.97999999999999,
+                  40.7469
                 ]
               ]
             ]
@@ -171,31 +171,31 @@
         {
           "type": "Feature",
           "properties": {
-            "temperature_c": 26.4
+            "temperature_c": 28.2
           },
           "geometry": {
             "type": "Polygon",
             "coordinates": [
               [
                 [
-                  -73.8029,
-                  40.724199999999996
+                  -73.99199999999999,
+                  40.750899999999994
                 ],
                 [
-                  -73.79889999999999,
-                  40.724199999999996
+                  -73.98799999999999,
+                  40.750899999999994
                 ],
                 [
-                  -73.79889999999999,
-                  40.728199999999994
+                  -73.98799999999999,
+                  40.75489999999999
                 ],
                 [
-                  -73.8029,
-                  40.728199999999994
+                  -73.99199999999999,
+                  40.75489999999999
                 ],
                 [
-                  -73.8029,
-                  40.724199999999996
+                  -73.99199999999999,
+                  40.750899999999994
                 ]
               ]
             ]
@@ -204,31 +204,31 @@
         {
           "type": "Feature",
           "properties": {
-            "temperature_c": 29.3
+            "temperature_c": 29.6
           },
           "geometry": {
             "type": "Polygon",
             "coordinates": [
               [
                 [
-                  -73.79889999999999,
-                  40.724199999999996
+                  -73.98799999999999,
+                  40.750899999999994
                 ],
                 [
-                  -73.79489999999998,
-                  40.724199999999996
+                  -73.98399999999998,
+                  40.750899999999994
                 ],
                 [
-                  -73.79489999999998,
-                  40.728199999999994
+                  -73.98399999999998,
+                  40.75489999999999
                 ],
                 [
-                  -73.79889999999999,
-                  40.728199999999994
+                  -73.98799999999999,
+                  40.75489999999999
                 ],
                 [
-                  -73.79889999999999,
-                  40.724199999999996
+                  -73.98799999999999,
+                  40.750899999999994
                 ]
               ]
             ]
@@ -237,31 +237,31 @@
         {
           "type": "Feature",
           "properties": {
-            "temperature_c": 24.7
+            "temperature_c": 33.4
           },
           "geometry": {
             "type": "Polygon",
             "coordinates": [
               [
                 [
-                  -73.7949,
-                  40.724199999999996
+                  -73.984,
+                  40.750899999999994
                 ],
                 [
-                  -73.7909,
-                  40.724199999999996
+                  -73.97999999999999,
+                  40.750899999999994
                 ],
                 [
-                  -73.7909,
-                  40.728199999999994
+                  -73.97999999999999,
+                  40.75489999999999
                 ],
                 [
-                  -73.7949,
-                  40.728199999999994
+                  -73.984,
+                  40.75489999999999
                 ],
                 [
-                  -73.7949,
-                  40.724199999999996
+                  -73.984,
+                  40.750899999999994
                 ]
               ]
             ]
@@ -270,31 +270,31 @@
         {
           "type": "Feature",
           "properties": {
-            "temperature_c": 29.2
+            "temperature_c": 29.7
           },
           "geometry": {
             "type": "Polygon",
             "coordinates": [
               [
                 [
-                  -73.7909,
-                  40.724199999999996
+                  -73.97999999999999,
+                  40.750899999999994
                 ],
                 [
-                  -73.78689999999999,
-                  40.724199999999996
+                  -73.97599999999998,
+                  40.750899999999994
                 ],
                 [
-                  -73.78689999999999,
-                  40.728199999999994
+                  -73.97599999999998,
+                  40.75489999999999
                 ],
                 [
-                  -73.7909,
-                  40.728199999999994
+                  -73.97999999999999,
+                  40.75489999999999
                 ],
                 [
-                  -73.7909,
-                  40.724199999999996
+                  -73.97999999999999,
+                  40.750899999999994
                 ]
               ]
             ]
@@ -303,31 +303,31 @@
         {
           "type": "Feature",
           "properties": {
-            "temperature_c": 26.3
+            "temperature_c": 32.8
           },
           "geometry": {
             "type": "Polygon",
             "coordinates": [
               [
                 [
-                  -73.8029,
-                  40.7282
+                  -73.99199999999999,
+                  40.7549
                 ],
                 [
-                  -73.79889999999999,
-                  40.7282
+                  -73.98799999999999,
+                  40.7549
                 ],
                 [
-                  -73.79889999999999,
-                  40.7322
+                  -73.98799999999999,
+                  40.7589
                 ],
                 [
-                  -73.8029,
-                  40.7322
+                  -73.99199999999999,
+                  40.7589
                 ],
                 [
-                  -73.8029,
-                  40.7282
+                  -73.99199999999999,
+                  40.7549
                 ]
               ]
             ]
@@ -336,31 +336,31 @@
         {
           "type": "Feature",
           "properties": {
-            "temperature_c": 25.4
+            "temperature_c": 32.2
           },
           "geometry": {
             "type": "Polygon",
             "coordinates": [
               [
                 [
-                  -73.79889999999999,
-                  40.7282
+                  -73.98799999999999,
+                  40.7549
                 ],
                 [
-                  -73.79489999999998,
-                  40.7282
+                  -73.98399999999998,
+                  40.7549
                 ],
                 [
-                  -73.79489999999998,
-                  40.7322
+                  -73.98399999999998,
+                  40.7589
                 ],
                 [
-                  -73.79889999999999,
-                  40.7322
+                  -73.98799999999999,
+                  40.7589
                 ],
                 [
-                  -73.79889999999999,
-                  40.7282
+                  -73.98799999999999,
+                  40.7549
                 ]
               ]
             ]
@@ -369,31 +369,31 @@
         {
           "type": "Feature",
           "properties": {
-            "temperature_c": 25.0
+            "temperature_c": 31.0
           },
           "geometry": {
             "type": "Polygon",
             "coordinates": [
               [
                 [
-                  -73.7949,
-                  40.7282
+                  -73.984,
+                  40.7549
                 ],
                 [
-                  -73.7909,
-                  40.7282
+                  -73.97999999999999,
+                  40.7549
                 ],
                 [
-                  -73.7909,
-                  40.7322
+                  -73.97999999999999,
+                  40.7589
                 ],
                 [
-                  -73.7949,
-                  40.7322
+                  -73.984,
+                  40.7589
                 ],
                 [
-                  -73.7949,
-                  40.7282
+                  -73.984,
+                  40.7549
                 ]
               ]
             ]
@@ -402,31 +402,31 @@
         {
           "type": "Feature",
           "properties": {
-            "temperature_c": 26.7
+            "temperature_c": 32.9
           },
           "geometry": {
             "type": "Polygon",
             "coordinates": [
               [
                 [
-                  -73.7909,
-                  40.7282
+                  -73.97999999999999,
+                  40.7549
                 ],
                 [
-                  -73.78689999999999,
-                  40.7282
+                  -73.97599999999998,
+                  40.7549
                 ],
                 [
-                  -73.78689999999999,
-                  40.7322
+                  -73.97599999999998,
+                  40.7589
                 ],
                 [
-                  -73.7909,
-                  40.7322
+                  -73.97999999999999,
+                  40.7589
                 ],
                 [
-                  -73.7909,
-                  40.7282
+                  -73.97999999999999,
+                  40.7549
                 ]
               ]
             ]
@@ -435,31 +435,31 @@
         {
           "type": "Feature",
           "properties": {
-            "temperature_c": 28.7
+            "temperature_c": 30.3
           },
           "geometry": {
             "type": "Polygon",
             "coordinates": [
               [
                 [
-                  -73.8029,
-                  40.7322
+                  -73.99199999999999,
+                  40.7589
                 ],
                 [
-                  -73.79889999999999,
-                  40.7322
+                  -73.98799999999999,
+                  40.7589
                 ],
                 [
-                  -73.79889999999999,
-                  40.7362
+                  -73.98799999999999,
+                  40.762899999999995
                 ],
                 [
-                  -73.8029,
-                  40.7362
+                  -73.99199999999999,
+                  40.762899999999995
                 ],
                 [
-                  -73.8029,
-                  40.7322
+                  -73.99199999999999,
+                  40.7589
                 ]
               ]
             ]
@@ -468,31 +468,31 @@
         {
           "type": "Feature",
           "properties": {
-            "temperature_c": 26.8
+            "temperature_c": 30.3
           },
           "geometry": {
             "type": "Polygon",
             "coordinates": [
               [
                 [
-                  -73.79889999999999,
-                  40.7322
+                  -73.98799999999999,
+                  40.7589
                 ],
                 [
-                  -73.79489999999998,
-                  40.7322
+                  -73.98399999999998,
+                  40.7589
                 ],
                 [
-                  -73.79489999999998,
-                  40.7362
+                  -73.98399999999998,
+                  40.762899999999995
                 ],
                 [
-                  -73.79889999999999,
-                  40.7362
+                  -73.98799999999999,
+                  40.762899999999995
                 ],
                 [
-                  -73.79889999999999,
-                  40.7322
+                  -73.98799999999999,
+                  40.7589
                 ]
               ]
             ]
@@ -501,31 +501,31 @@
         {
           "type": "Feature",
           "properties": {
-            "temperature_c": 28.3
+            "temperature_c": 30.0
           },
           "geometry": {
             "type": "Polygon",
             "coordinates": [
               [
                 [
-                  -73.7949,
-                  40.7322
+                  -73.984,
+                  40.7589
                 ],
                 [
-                  -73.7909,
-                  40.7322
+                  -73.97999999999999,
+                  40.7589
                 ],
                 [
-                  -73.7909,
-                  40.7362
+                  -73.97999999999999,
+                  40.762899999999995
                 ],
                 [
-                  -73.7949,
-                  40.7362
+                  -73.984,
+                  40.762899999999995
                 ],
                 [
-                  -73.7949,
-                  40.7322
+                  -73.984,
+                  40.7589
                 ]
               ]
             ]
@@ -534,31 +534,31 @@
         {
           "type": "Feature",
           "properties": {
-            "temperature_c": 24.4
+            "temperature_c": 31.1
           },
           "geometry": {
             "type": "Polygon",
             "coordinates": [
               [
                 [
-                  -73.7909,
-                  40.7322
+                  -73.97999999999999,
+                  40.7589
                 ],
                 [
-                  -73.78689999999999,
-                  40.7322
+                  -73.97599999999998,
+                  40.7589
                 ],
                 [
-                  -73.78689999999999,
-                  40.7362
+                  -73.97599999999998,
+                  40.762899999999995
                 ],
                 [
-                  -73.7909,
-                  40.7362
+                  -73.97999999999999,
+                  40.762899999999995
                 ],
                 [
-                  -73.7909,
-                  40.7322
+                  -73.97999999999999,
+                  40.7589
                 ]
               ]
             ]
@@ -567,24 +567,23 @@
       ]
     },
     "stats_data": {
-      "min_c": 24.1,
-      "max_c": 29.3,
-      "mean_c": 26.6
+      "min_c": 28.2,
+      "max_c": 33.4,
+      "mean_c": 31.1
     },
     "coolest_spot": {
-      "temperature_c": 24.1,
-      "lat": 40.7222,
-      "lon": -73.8009,
-      "maps_url": "https://www.google.com/maps?q=40.7222,-73.8009"
+      "temperature_c": 28.2,
+      "lat": 40.7529,
+      "lon": -73.99,
+      "maps_url": "https://www.google.com/maps?q=40.7529,-73.99"
     },
     "source": "mock"
   },
-  "advice": "Heat stress alert: Heat index is 30.0\u00b0C (above your 30.0\u00b0C limit). Drink water before heading out and stick to shaded streets. Muggy recovery warning: Wet-bulb temp is 24.8\u00b0C \u2014 sweat evaporates slowly, so take shorter breaks in A/C or shade. Pack rain gear: Expected precipitation is 0.5 mm around your commute hour. Strong sun exposure: Clear-sky solar irradiance is 290.0 W/m\u00b2 \u2014 sunglasses and sunscreen are recommended. Moderate fine particles (PM2.5 index 64): If biking or walking fast along traffic, a light mask or side street helps.",
+  "advice": "Heat stress alert: Heat index is 32.6\u00b0C (above your 30.0\u00b0C limit). Drink water before heading out and stick to shaded streets. Muggy recovery warning: Wet-bulb temp is 27.4\u00b0C \u2014 sweat evaporates slowly, so take shorter breaks in A/C or shade. Pack rain gear: Expected precipitation is 0.5 mm around your commute hour. Strong sun exposure: Clear-sky solar irradiance is 305.5 W/m\u00b2 \u2014 sunglasses and sunscreen are recommended.",
   "advice_tips": [
-    "Heat stress alert: Heat index is 30.0\u00b0C (above your 30.0\u00b0C limit). Drink water before heading out and stick to shaded streets.",
-    "Muggy recovery warning: Wet-bulb temp is 24.8\u00b0C \u2014 sweat evaporates slowly, so take shorter breaks in A/C or shade.",
+    "Heat stress alert: Heat index is 32.6\u00b0C (above your 30.0\u00b0C limit). Drink water before heading out and stick to shaded streets.",
+    "Muggy recovery warning: Wet-bulb temp is 27.4\u00b0C \u2014 sweat evaporates slowly, so take shorter breaks in A/C or shade.",
     "Pack rain gear: Expected precipitation is 0.5 mm around your commute hour.",
-    "Strong sun exposure: Clear-sky solar irradiance is 290.0 W/m\u00b2 \u2014 sunglasses and sunscreen are recommended.",
-    "Moderate fine particles (PM2.5 index 64): If biking or walking fast along traffic, a light mask or side street helps."
+    "Strong sun exposure: Clear-sky solar irradiance is 305.5 W/m\u00b2 \u2014 sunglasses and sunscreen are recommended."
   ]
 }
